@@ -4012,7 +4012,7 @@ const HybridIslandGame = ({
   // ── butterfly callbacks ──
   const resolveCorrectAnswer = async ({ whole, numerator, denominator }) => {
     const newStreak     = streak + 1;
-    const newMultiplier = Math.min(2.0, 1.0 + Math.max(0, newStreak - 3) * 0.2);
+    const newMultiplier = Math.min(2.0, 1.0 + newStreak * 0.2);   // +0.2× per correct in a row, same as Similar/Dissimilar
     // Points follow this problem's step count (Forge + Butterfly, or the same-denominator path); each
     // distinct hint seen this round costs most of that step's share (see scoreProblem).
     const hinted        = roundHintsSeen.current.size;
